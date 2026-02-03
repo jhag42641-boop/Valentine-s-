@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Valentine Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        z-index: 10;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background: #eee;
+        position: absolute;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+    <h1>💘 Saumya Gupta ji 💘</h1>
+    <p id="question">Will you be my Valentine? 🥰</p>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙄</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-melody-2361.mp3">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const box = document.getElementById("box");
+    const music = document.getElementById("music");
+
+    let level = 0;
+    const messages = [
+        "Are you sure? 😏",
+        "Think again 🙄",
+        "Last chance 🥺",
+        "Itna bhaav? 😭",
+        "Okay now just click YES 💀"
+    ];
+
+    function moveNo() {
+        level++;
+        if (level < messages.length) {
+            question.innerText = messages[level];
+        }
+
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                background:linear-gradient(135deg,#ff758c,#ff7eb3);
+                color:white;
+                text-align:center;
+                font-family:'Segoe UI',sans-serif;
+            ">
+                <div>
+                    <h1>🥰 YAYYYYY 🥰</h1>
+                    <p style="font-size:22px;">
+                        I knew it 💖<br>
+                        Happy Valentine’s Day Saumya 💕<br><br>
+                        You’re officially mine 😌
+                    </p>
+                </div>
+            </div>
+        `;
+    });
+
+    // Music unlock on first interaction
+    document.body.addEventListener("click", () => {
+        music.play();
+    }, { once: true });
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+
+    // Disable back button
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+        history.go(1);
+    };
+</script>
+
+</body>
+</html>
